@@ -1,0 +1,14 @@
+# Pipeline configuration. Values can be overridden per run via novelgraph.config.load(overrides=...).
+characters:
+  min_seed: 2            # NER/title hits a surface form needs to become a candidate
+  min_mentions: 6        # total mentions a character needs to be kept
+  place_ratio: 0.35      # drop surfaces preceded by a locative preposition this often
+  use_overrides: true    # apply overrides/<slug>.yaml
+coref:
+  backend: fastcoref     # fastcoref | heuristic
+  chunk_paragraphs: 40   # paragraphs per fastcoref chunk
+  device: cpu
+interactions:
+  window: 3              # sentences in the co-occurrence window
+graph:
+  dialogue_weight: 2.0

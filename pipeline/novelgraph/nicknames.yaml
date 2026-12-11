@@ -1,0 +1,86 @@
+# Canonical first name -> gender and nicknames/diminutives.
+# Used by alias resolution (nickname linking) and as a gender cue.
+# A nickname links only to a cluster containing the canonical first name.
+names:
+  Elizabeth: {gender: female, nicknames: [Lizzy, Lizzie, Eliza, Liz, Lisa, Beth, Bethy, Betsy, Betty, Bess, Bessie, Libby]}
+  Josephine: {gender: female, nicknames: [Jo, Josie, Josy]}
+  Philip: {gender: male, nicknames: [Pip, Phil]}
+  Margaret: {gender: female, nicknames: [Meg, Maggie, Peggy, Daisy, Madge]}
+  Catherine: {gender: female, nicknames: [Kitty, Kate, Katie, Cathy]}
+  Katherine: {gender: female, nicknames: [Kitty, Kate, Katie]}
+  Theodore: {gender: male, nicknames: [Teddy, Ted, Theo]}
+  Arthur: {gender: male, nicknames: [Art, Artie]}
+  John: {gender: male, nicknames: [Jack, Johnny, Jacky]}
+  Jonathan: {gender: male, nicknames: [Jon, Johnny]}
+  Wilhelmina: {gender: female, nicknames: [Mina, Minnie, Willa]}
+  Frederick: {gender: male, nicknames: [Fred, Freddy, Fritz]}
+  Friedrich: {gender: male, nicknames: [Fritz, Fred]}
+  Francis: {gender: male, nicknames: [Frank, Frankie]}
+  Florence: {gender: female, nicknames: [Flo, Flossie]}
+  Edward: {gender: male, nicknames: [Ned, Ted, Eddie, Ed]}
+  Abraham: {gender: male, nicknames: [Abe]}
+  Abel: {gender: male, nicknames: [Abe]}
+  William: {gender: male, nicknames: [Will, Willy, Bill, Billy]}
+  Robert: {gender: male, nicknames: [Bob, Bobby, Rob]}
+  Richard: {gender: male, nicknames: [Dick, Rich]}
+  Joseph: {gender: male, nicknames: [Joe, Joey]}
+  Georgiana: {gender: female, nicknames: [Georgie]}
+  Henry: {gender: male, nicknames: [Harry, Hal]}
+  Susan: {gender: female, nicknames: [Sue, Susie, Sukey]}
+  Sarah: {gender: female, nicknames: [Sally, Sallie, Sadie]}
+  Mary: {gender: female, nicknames: [Polly, Molly, Mamie]}
+  Anne: {gender: female, nicknames: [Annie, Nancy, Nan]}
+  Hannah: {gender: female, nicknames: [Nan]}
+  Caroline: {gender: female, nicknames: [Carrie, Caro]}
+  Charlotte: {gender: female, nicknames: [Lottie, Lotty]}
+  Charles: {gender: male, nicknames: [Charley, Charlie]}
+  Thomas: {gender: male, nicknames: [Tom, Tommy]}
+  James: {gender: male, nicknames: [Jim, Jimmy, Jem]}
+  Benjamin: {gender: male, nicknames: [Ben]}
+  Samuel: {gender: male, nicknames: [Sam, Sammy]}
+  Matthew: {gender: male, nicknames: [Matt]}
+  Herbert: {gender: male, nicknames: [Bert]}
+  Alexander: {gender: male, nicknames: [Alec, Alex]}
+  Amelia: {gender: female, nicknames: [Amy, Milly]}
+  Esther: {gender: female, nicknames: [Hetty]}
+  Harriet: {gender: female, nicknames: [Hatty, Hattie]}
+  Lydia: {gender: female, nicknames: []}
+  Jane: {gender: female, nicknames: [Jenny, Jinny]}
+  Lucy: {gender: female, nicknames: []}
+  Louisa: {gender: female, nicknames: [Lou]}
+  Maria: {gender: female, nicknames: []}
+  Irene: {gender: female, nicknames: []}
+  Helen: {gender: female, nicknames: [Nell, Nelly]}
+  Alice: {gender: female, nicknames: [Allie]}
+  Violet: {gender: female, nicknames: []}
+  Clara: {gender: female, nicknames: []}
+  Estella: {gender: female, nicknames: []}
+  Biddy: {gender: female, nicknames: []}
+  Fitzwilliam: {gender: male, nicknames: []}
+  George: {gender: male, nicknames: [Georgie]}
+  Quincey: {gender: male, nicknames: []}
+  Peter: {gender: male, nicknames: [Pete]}
+  Patrick: {gender: male, nicknames: [Pat, Paddy]}
+  Victor: {gender: male, nicknames: []}
+  Neville: {gender: male, nicknames: []}
+  Laurence: {gender: male, nicknames: [Laurie, Larry]}
+  Grace: {gender: female, nicknames: []}
+  Annie: {gender: female, nicknames: []}
+  Belle: {gender: female, nicknames: []}
+  Kate: {gender: female, nicknames: []}
+  Tina: {gender: female, nicknames: []}
+  Ned: {gender: male, nicknames: []}
+  Demi: {gender: male, nicknames: []}
+  Mike: {gender: male, nicknames: []}
+  Molly: {gender: female, nicknames: []}
+  Camilla: {gender: female, nicknames: []}
+  Flora: {gender: female, nicknames: []}
+  Hosmer: {gender: male, nicknames: []}
+  Jabez: {gender: male, nicknames: []}
+  Duncan: {gender: male, nicknames: []}
+  Grimesby: {gender: male, nicknames: []}
+  Jephro: {gender: male, nicknames: []}
+  Lysander: {gender: male, nicknames: []}
+  Bentley: {gender: male, nicknames: []}
+  Dolge: {gender: male, nicknames: []}
+  Agatha: {gender: female, nicknames: []}
