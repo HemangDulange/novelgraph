@@ -13,12 +13,12 @@
 - [x] Tests: no license text, chapter counts, offset round-trip, helpers
 
 ## Phase 2 — Characters + alias resolution + gold sets
-- [ ] Gold character files `data/gold/<slug>.yaml` (aliases verified against text)
-- [ ] spaCy PERSON detection with cleaning and frequency threshold
-- [ ] Alias resolution: titles, first/surname linking, nickname table, gender, overrides
-- [ ] `bench/eval_characters.py` → `bench/CHARACTERS.md`
-- [ ] Mean character F1 ≥ 0.85
-- [ ] Tests for each resolution rule
+- [x] Gold character files `data/gold/<slug>.yaml` (aliases verified against text)
+- [x] spaCy PERSON detection with cleaning and frequency threshold
+- [x] Alias resolution: titles, first/surname linking, nickname table, gender, overrides
+- [x] `bench/eval_characters.py` → `bench/CHARACTERS.md`
+- [x] Mean character F1 ≥ 0.85 (0.943 full pipeline; 0.844 rules only)
+- [x] Tests for each resolution rule
 
 ## Phase 3 — Coreference + interactions + dialogue
 - [ ] fastcoref per chapter, cached; clusters mapped to characters
@@ -56,6 +56,9 @@
 - [ ] CI green, project complete
 
 ## Notes for next session
-- Phase 1 complete. Ingest stats: Dracula 27 ch / 9,161 sentences; P&P 61 / 5,953;
-  Sherlock 12 / 6,674; Great Expectations 59 / 9,504; Little Women 47 / 9,306.
-- `make pipeline` currently only runs ingest; later phases extend it.
+- Phases 1–2 complete. Character F1 (full pipeline): Dracula 0.867, P&P 0.954, Sherlock 0.909,
+  Great Expectations 1.000, Little Women 0.985 — mean 0.943. Rules only: 0.844.
+- Known misses: low-frequency characters (< 6 mentions, e.g. Sister Agatha, Mrs. Younge) and
+  Sherlock names NER never tags (Breckinridge, Toller). Sherlock is resolved as one cast across
+  all 12 stories, so reused first names (James, John, Alice) are ambiguous.
+- `novelgraph characters <slug>` prints the cast; `make pipeline` runs ingest + characters + eval.

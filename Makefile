@@ -32,6 +32,8 @@ format:
 
 pipeline:
 	$(PY) -m novelgraph.cli ingest all
+	$(PY) -m novelgraph.cli characters all --top 0
+	$(PY) bench/eval_characters.py
 
 web:
 	cd web && npm run build

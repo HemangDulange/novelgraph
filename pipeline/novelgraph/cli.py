@@ -40,5 +40,21 @@ def stats(slug: str = typer.Argument(..., help="Book slug from books.yaml, or 'a
         typer.echo(f"{s:<22}{st.chapters:>9}{st.paragraphs:>11}{st.sentences:>10}{st.words:>9}")
 
 
+@app.command()
+def characters(
+    slug: str = typer.Argument(..., help="Book slug from books.yaml, or 'all'"),
+    top: int = typer.Option(25, help="How many characters to print"),
+) -> None:
+    """Detect characters and resolve aliases; print the cast."""
+    from novelgraph.cast import build_cast
+
+    for s in _slugs(slug):
+        cast = build_cast(s)
+        typer.echo(f"{s}: {len(cast.characters)} characters, {len(cast.mentions)} mentions")
+        for c in cast.characters[:top]:
+            aliases = ", ".join(a for a in c.aliases if a != c.name)
+            typer.echo(f"  {c.mentions:>5}  {c.name} ({c.gender})  {aliases}")
+
+
 if __name__ == "__main__":
     app()

@@ -21,3 +21,9 @@ def test_ingest_command():
 def test_unknown_book():
     result = runner.invoke(app, ["stats", "moby-dick"])
     assert result.exit_code != 0
+
+
+def test_characters_command():
+    result = runner.invoke(app, ["characters", "pride-and-prejudice", "--top", "5"])
+    assert result.exit_code == 0, result.output
+    assert "Elizabeth Bennet (female)" in result.output
