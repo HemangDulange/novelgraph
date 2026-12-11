@@ -1,0 +1,194 @@
+book: little-women
+characters:
+- name: Jo March
+  gender: female
+  aliases:
+  - Jo
+  - Jo March
+  - Josephine
+  - Miss Josephine
+  - Miss March
+  - Josy-phine
+- name: Meg March
+  gender: female
+  aliases:
+  - Meg
+  - Margaret
+  - Meg March
+  - Mrs. Brooke
+  - Mrs. John Brooke
+- name: Beth March
+  gender: female
+  aliases:
+  - Beth
+  - Bethy
+  - Elizabeth
+- name: Amy March
+  gender: female
+  aliases:
+  - Amy
+  - Amy March
+  - Miss Amy
+- name: Mrs. March
+  gender: female
+  aliases:
+  - Mrs. March
+  - Marmee
+  - Mother
+- name: Mr. March
+  gender: male
+  aliases:
+  - Mr. March
+  - Father
+- name: Laurie
+  gender: male
+  aliases:
+  - Laurie
+  - Teddy
+  - Theodore
+  - Theodore Laurence
+- name: Mr. Laurence
+  gender: male
+  aliases:
+  - Mr. Laurence
+  - Old Mr. Laurence
+  - James Laurence
+- name: John Brooke
+  gender: male
+  aliases:
+  - Brooke
+  - Mr. Brooke
+  - John Brooke
+  - John
+- name: Aunt March
+  gender: female
+  aliases:
+  - Aunt March
+- name: Hannah
+  gender: female
+  aliases:
+  - Hannah
+  - Hannah Mullet
+- name: Friedrich Bhaer
+  gender: male
+  aliases:
+  - Bhaer
+  - Mr. Bhaer
+  - Professor Bhaer
+  - Professor
+  - Fritz
+  - Friedrich
+  - Friedrich Bhaer
+- name: Demi
+  gender: male
+  aliases:
+  - Demi
+  - John Laurence
+  - Demijohn
+- name: Daisy
+  gender: female
+  aliases:
+  - Daisy
+- name: Aunt Carrol
+  gender: female
+  aliases:
+  - Aunt Carrol
+  - Mrs. Carrol
+- name: Flo
+  gender: female
+  aliases:
+  - Flo
+  - Florence
+- name: Fred Vaughn
+  gender: male
+  aliases:
+  - Fred
+  - Fred Vaughn
+- name: Kate Vaughn
+  gender: female
+  aliases:
+  - Kate
+  - Miss Kate
+  - Kate Vaughn
+- name: Frank Vaughn
+  gender: male
+  aliases:
+  - Frank
+  - Frank Vaughn
+- name: Ned Moffat
+  gender: male
+  aliases:
+  - Ned
+  - Ned Moffat
+- name: Annie Moffat
+  gender: female
+  aliases:
+  - Annie
+  - Annie Moffat
+- name: Belle Moffat
+  gender: female
+  aliases:
+  - Belle
+  - Miss Belle
+  - Belle Moffat
+- name: Sallie Gardiner
+  gender: female
+  aliases:
+  - Sallie
+  - Sallie Gardiner
+  - Sallie Moffat
+- name: Mrs. Kirke
+  gender: female
+  aliases:
+  - Mrs. Kirke
+- name: Mr. Davis
+  gender: male
+  aliases:
+  - Mr. Davis
+  - Davis
+- name: Mr. Dashwood
+  gender: male
+  aliases:
+  - Mr. Dashwood
+  - Dashwood
+- name: Esther
+  gender: female
+  aliases:
+  - Esther
+- name: Tina
+  gender: female
+  aliases:
+  - Tina
+- name: Mrs. Moffat
+  gender: female
+  aliases:
+  - Mrs. Moffat
+- name: Mrs. Crocker
+  gender: female
+  aliases:
+  - Miss Crocker
+  - Crocker
+- name: Mr. Scott
+  gender: male
+  aliases:
+  - Mr. Scott
+  - Scott
+- name: Grace Vaughn
+  gender: female
+  aliases:
+  - Grace
+- name: Mrs. Chester
+  gender: female
+  aliases:
+  - Mrs. Chester
+- name: Minnie Kirke
+  gender: female
+  aliases:
+  - Minnie
+  - Kitty
+minor:
+- Jenny Snow
+- Miss Norton
+- Dr. Bangs
+- Lotty
+- Kitty Bryant

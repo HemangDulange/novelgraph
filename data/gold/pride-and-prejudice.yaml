@@ -1,0 +1,185 @@
+book: pride-and-prejudice
+characters:
+- name: Elizabeth Bennet
+  gender: female
+  aliases:
+  - Elizabeth
+  - Elizabeth Bennet
+  - Lizzy
+  - Lizzie
+  - Eliza
+  - Miss Eliza
+  - Miss Eliza Bennet
+  - Miss Elizabeth
+  - Miss Elizabeth Bennet
+- name: Fitzwilliam Darcy
+  gender: male
+  aliases:
+  - Darcy
+  - Mr. Darcy
+  - Fitzwilliam Darcy
+- name: Jane Bennet
+  gender: female
+  aliases:
+  - Jane
+  - Jane Bennet
+  - Miss Bennet
+- name: Mr. Bennet
+  gender: male
+  aliases:
+  - Mr. Bennet
+- name: Mrs. Bennet
+  gender: female
+  aliases:
+  - Mrs. Bennet
+- name: Lydia Bennet
+  gender: female
+  aliases:
+  - Lydia
+  - Lydia Bennet
+  - Miss Lydia
+  - Miss Lydia Bennet
+  - Mrs. Wickham
+- name: Kitty Bennet
+  gender: female
+  aliases:
+  - Kitty
+- name: Mary Bennet
+  gender: female
+  aliases:
+  - Mary
+- name: Charles Bingley
+  gender: male
+  aliases:
+  - Bingley
+  - Mr. Bingley
+  - Charles
+- name: Caroline Bingley
+  gender: female
+  aliases:
+  - Miss Bingley
+  - Caroline
+  - Caroline Bingley
+- name: Louisa Hurst
+  gender: female
+  aliases:
+  - Mrs. Hurst
+  - Louisa
+- name: Mr. Hurst
+  gender: male
+  aliases:
+  - Mr. Hurst
+  - Hurst
+- name: George Wickham
+  gender: male
+  aliases:
+  - Wickham
+  - Mr. Wickham
+  - George Wickham
+- name: William Collins
+  gender: male
+  aliases:
+  - Collins
+  - Mr. Collins
+- name: Charlotte Lucas
+  gender: female
+  aliases:
+  - Charlotte
+  - Charlotte Lucas
+  - Miss Lucas
+  - Mrs. Collins
+- name: Sir William Lucas
+  gender: male
+  aliases:
+  - Sir William
+  - Sir William Lucas
+  - William Lucas
+- name: Lady Lucas
+  gender: female
+  aliases:
+  - Lady Lucas
+- name: Maria Lucas
+  gender: female
+  aliases:
+  - Maria
+  - Maria Lucas
+- name: Lady Catherine de Bourgh
+  gender: female
+  aliases:
+  - Lady Catherine
+  - Lady Catherine de Bourgh
+  - Catherine de Bourgh
+- name: Anne de Bourgh
+  gender: female
+  aliases:
+  - Miss de Bourgh
+  - Miss De Bourgh
+- name: Colonel Fitzwilliam
+  gender: male
+  aliases:
+  - Colonel Fitzwilliam
+  - Fitzwilliam
+- name: Georgiana Darcy
+  gender: female
+  aliases:
+  - Georgiana
+  - Georgiana Darcy
+  - Miss Darcy
+- name: Mr. Gardiner
+  gender: male
+  aliases:
+  - Mr. Gardiner
+- name: Mrs. Gardiner
+  gender: female
+  aliases:
+  - Mrs. Gardiner
+- name: Mrs. Philips
+  gender: female
+  aliases:
+  - Mrs. Philips
+- name: Mr. Philips
+  gender: male
+  aliases:
+  - Mr. Philips
+- name: Colonel Forster
+  gender: male
+  aliases:
+  - Colonel Forster
+- name: Mrs. Forster
+  gender: female
+  aliases:
+  - Mrs. Forster
+  - Harriet
+- name: Mr. Denny
+  gender: male
+  aliases:
+  - Denny
+  - Mr. Denny
+- name: Mrs. Reynolds
+  gender: female
+  aliases:
+  - Mrs. Reynolds
+  - Reynolds
+- name: Mrs. Long
+  gender: female
+  aliases:
+  - Mrs. Long
+- name: Mrs. Jenkinson
+  gender: female
+  aliases:
+  - Mrs. Jenkinson
+  - Jenkinson
+- name: Mary King
+  gender: female
+  aliases:
+  - Miss King
+  - Mary King
+- name: Mrs. Younge
+  gender: female
+  aliases:
+  - Mrs. Younge
+  - Younge
+minor:
+- Hill
+- Mrs. Hill
+- Mrs. Annesley

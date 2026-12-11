@@ -1,0 +1,262 @@
+book: sherlock-holmes
+characters:
+- name: Sherlock Holmes
+  gender: male
+  aliases:
+  - Holmes
+  - Sherlock Holmes
+  - Mr. Holmes
+  - Mr. Sherlock Holmes
+  - Sherlock
+- name: Dr. Watson
+  gender: male
+  aliases:
+  - Watson
+  - Dr. Watson
+- name: Irene Adler
+  gender: female
+  aliases:
+  - Irene Adler
+  - Miss Adler
+  - Miss Irene Adler
+- name: King of Bohemia
+  gender: male
+  aliases:
+  - Count Von Kramm
+  - Wilhelm Gottsreich Sigismond von Ormstein
+- name: Godfrey Norton
+  gender: male
+  aliases:
+  - Godfrey Norton
+  - Norton
+  - Mr. Godfrey Norton
+- name: Jabez Wilson
+  gender: male
+  aliases:
+  - Jabez Wilson
+  - Mr. Jabez Wilson
+  - Mr. Wilson
+  - Wilson
+- name: John Clay
+  gender: male
+  aliases:
+  - John Clay
+  - Clay
+  - Vincent Spaulding
+  - Spaulding
+- name: Duncan Ross
+  gender: male
+  aliases:
+  - Duncan Ross
+  - Mr. Duncan Ross
+  - Ross
+- name: Peter Jones
+  gender: male
+  aliases:
+  - Peter Jones
+  - Jones
+  - Mr. Jones
+- name: Mr. Merryweather
+  gender: male
+  aliases:
+  - Merryweather
+  - Mr. Merryweather
+- name: Mary Sutherland
+  gender: female
+  aliases:
+  - Mary Sutherland
+  - Miss Mary Sutherland
+  - Miss Sutherland
+- name: Hosmer Angel
+  gender: male
+  aliases:
+  - Hosmer Angel
+  - Mr. Hosmer Angel
+  - Mr. Angel
+  - Hosmer
+  - Angel
+- name: James Windibank
+  gender: male
+  aliases:
+  - James Windibank
+  - Mr. James Windibank
+  - Windibank
+  - Mr. Windibank
+- name: Inspector Lestrade
+  gender: male
+  aliases:
+  - Lestrade
+- name: James McCarthy
+  gender: male
+  aliases:
+  - James McCarthy
+  - Young McCarthy
+  - James
+- name: Charles McCarthy
+  gender: male
+  aliases:
+  - Charles McCarthy
+  - McCarthy
+- name: John Turner
+  gender: male
+  aliases:
+  - John Turner
+  - Mr. Turner
+  - Turner
+  - Mr. John Turner
+- name: Alice Turner
+  gender: female
+  aliases:
+  - Miss Turner
+- name: John Openshaw
+  gender: male
+  aliases:
+  - John Openshaw
+  - Openshaw
+- name: Neville St. Clair
+  gender: male
+  aliases:
+  - Neville St. Clair
+  - Mr. Neville St. Clair
+  - St. Clair
+  - Hugh Boone
+  - Boone
+- name: Mrs. St. Clair
+  gender: female
+  aliases:
+  - Mrs. St. Clair
+- name: Inspector Bradstreet
+  gender: male
+  aliases:
+  - Bradstreet
+  - Inspector Bradstreet
+- name: Henry Baker
+  gender: male
+  aliases:
+  - Henry Baker
+  - Mr. Henry Baker
+  - Mr. Baker
+  - Baker
+- name: Peterson
+  gender: male
+  aliases:
+  - Peterson
+- name: James Ryder
+  gender: male
+  aliases:
+  - James Ryder
+  - Ryder
+- name: Breckinridge
+  gender: male
+  aliases:
+  - Breckinridge
+- name: Helen Stoner
+  gender: female
+  aliases:
+  - Helen Stoner
+  - Miss Stoner
+  - Miss Helen Stoner
+  - Helen
+- name: Grimesby Roylott
+  gender: male
+  aliases:
+  - Grimesby Roylott
+  - Dr. Grimesby Roylott
+  - Dr. Roylott
+  - Roylott
+- name: Victor Hatherley
+  gender: male
+  aliases:
+  - Victor Hatherley
+  - Mr. Victor Hatherley
+  - Hatherley
+  - Mr. Hatherley
+- name: Colonel Lysander Stark
+  gender: male
+  aliases:
+  - Lysander Stark
+  - Colonel Lysander Stark
+  - Colonel Stark
+  - Stark
+- name: Lord Robert St. Simon
+  gender: male
+  aliases:
+  - Lord St. Simon
+  - St. Simon
+  - Lord Robert St. Simon
+  - Robert St. Simon
+- name: Hatty Doran
+  gender: female
+  aliases:
+  - Hatty Doran
+  - Miss Hatty Doran
+  - Miss Doran
+  - Lady St. Simon
+  - Hatty
+- name: Flora Millar
+  gender: female
+  aliases:
+  - Flora Millar
+  - Miss Flora Millar
+  - Flora
+- name: Francis Hay Moulton
+  gender: male
+  aliases:
+  - Francis Hay Moulton
+  - Moulton
+  - Frank
+- name: Alexander Holder
+  gender: male
+  aliases:
+  - Alexander Holder
+  - Holder
+  - Mr. Holder
+- name: Arthur Holder
+  gender: male
+  aliases:
+  - Arthur
+- name: Sir George Burnwell
+  gender: male
+  aliases:
+  - Sir George Burnwell
+  - George Burnwell
+  - Sir George
+  - Burnwell
+- name: Violet Hunter
+  gender: female
+  aliases:
+  - Violet Hunter
+  - Miss Violet Hunter
+  - Miss Hunter
+- name: Jephro Rucastle
+  gender: male
+  aliases:
+  - Mr. Rucastle
+  - Rucastle
+- name: Mrs. Rucastle
+  gender: female
+  aliases:
+  - Mrs. Rucastle
+- name: Toller
+  gender: male
+  aliases:
+  - Toller
+- name: Mrs. Hudson
+  gender: female
+  aliases:
+  - Mrs. Hudson
+minor:
+- John Horner
+- Horner
+- Whitney
+- Isa Whitney
+- Mr. Aloysius Doran
+- Catherine Cusack
+- Mrs. Oakshott
+- Miss Stoper
+- Mrs. Toller
+- Mrs. Hudson
+- Mr. Holder
+- Miss Alice Rucastle
+- Miss Rucastle
+- Alice

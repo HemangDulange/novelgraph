@@ -1,0 +1,116 @@
+book: dracula
+characters:
+- name: Count Dracula
+  gender: male
+  aliases:
+  - Dracula
+  - Count Dracula
+  - Count
+  - Count de Ville
+- name: Jonathan Harker
+  gender: male
+  aliases:
+  - Jonathan
+  - Jonathan Harker
+  - Harker
+  - Mr. Harker
+  - Mr. Jonathan Harker
+- name: Mina Harker
+  gender: female
+  aliases:
+  - Mina
+  - Mina Murray
+  - Mina Harker
+  - Madam Mina
+  - Mrs. Harker
+  - Miss Mina
+  - Wilhelmina
+- name: Lucy Westenra
+  gender: female
+  aliases:
+  - Lucy
+  - Lucy Westenra
+  - Miss Westenra
+  - Miss Lucy
+- name: Abraham Van Helsing
+  gender: male
+  aliases:
+  - Van Helsing
+  - Professor Van Helsing
+  - Dr. Van Helsing
+  - Abraham Van Helsing
+  - Professor
+- name: John Seward
+  gender: male
+  aliases:
+  - Seward
+  - Dr. Seward
+  - John Seward
+  - Jack
+  - John
+- name: Arthur Holmwood
+  gender: male
+  aliases:
+  - Arthur
+  - Arthur Holmwood
+  - Holmwood
+  - Lord Godalming
+  - Godalming
+  - Art
+  - Mr. Holmwood
+- name: Quincey Morris
+  gender: male
+  aliases:
+  - Quincey
+  - Quincey Morris
+  - Morris
+  - Mr. Morris
+  - Quincey P. Morris
+- name: R. M. Renfield
+  gender: male
+  aliases:
+  - Renfield
+  - R. M. Renfield
+- name: Mrs. Westenra
+  gender: female
+  aliases:
+  - Mrs. Westenra
+- name: Peter Hawkins
+  gender: male
+  aliases:
+  - Hawkins
+  - Mr. Hawkins
+  - Peter Hawkins
+- name: Mr. Swales
+  gender: male
+  aliases:
+  - Swales
+  - Mr. Swales
+- name: Sister Agatha
+  gender: female
+  aliases:
+  - Sister Agatha
+- name: Thomas Bilder
+  gender: male
+  aliases:
+  - Bilder
+  - Mr. Bilder
+  - Thomas Bilder
+- name: Dr. Vincent
+  gender: male
+  aliases:
+  - Dr. Vincent
+- name: Patrick Hennessey
+  gender: male
+  aliases:
+  - Patrick Hennessey
+  - Hennessey
+- name: Captain of the Demeter
+  gender: male
+  aliases:
+  - Captain
+minor:
+- Thomas Snelling
+- Sam Bloxam
+- Mr. Bloxam
+- Joseph Smollet

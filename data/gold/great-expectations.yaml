@@ -1,0 +1,184 @@
+book: great-expectations
+characters:
+- name: Pip
+  gender: male
+  aliases:
+  - Pip
+  - Philip Pirrip
+  - Handel
+  - Mr. Pip
+- name: Joe Gargery
+  gender: male
+  aliases:
+  - Joe
+  - Joe Gargery
+  - Gargery
+  - Joseph
+  - Joseph Gargery
+  - Mr. Gargery
+- name: Mrs. Joe
+  gender: female
+  aliases:
+  - Mrs. Joe
+  - Mrs. Joe Gargery
+  - Georgiana
+- name: Biddy
+  gender: female
+  aliases:
+  - Biddy
+- name: Miss Havisham
+  gender: female
+  aliases:
+  - Miss Havisham
+  - Havisham
+- name: Estella
+  gender: female
+  aliases:
+  - Estella
+- name: Abel Magwitch
+  gender: male
+  aliases:
+  - Magwitch
+  - Abel Magwitch
+  - Provis
+  - Abel
+- name: Herbert Pocket
+  gender: male
+  aliases:
+  - Herbert
+  - Herbert Pocket
+  - Mr. Herbert Pocket
+  - Mr. Herbert
+- name: Matthew Pocket
+  gender: male
+  aliases:
+  - Matthew Pocket
+  - Mr. Matthew Pocket
+  - Mr. Pocket
+  - Matthew
+- name: Mrs. Pocket
+  gender: female
+  aliases:
+  - Mrs. Pocket
+  - Belinda
+- name: Sarah Pocket
+  gender: female
+  aliases:
+  - Sarah Pocket
+  - Sarah
+- name: Camilla
+  gender: female
+  aliases:
+  - Camilla
+  - Mrs. Camilla
+- name: Mr. Jaggers
+  gender: male
+  aliases:
+  - Jaggers
+  - Mr. Jaggers
+- name: John Wemmick
+  gender: male
+  aliases:
+  - Wemmick
+  - Mr. Wemmick
+- name: The Aged Parent
+  gender: male
+  aliases:
+  - Aged
+  - Aged P.
+  - Aged Parent
+- name: Miss Skiffins
+  gender: female
+  aliases:
+  - Miss Skiffins
+  - Skiffins
+- name: Uncle Pumblechook
+  gender: male
+  aliases:
+  - Pumblechook
+  - Mr. Pumblechook
+  - Uncle Pumblechook
+- name: Mr. Wopsle
+  gender: male
+  aliases:
+  - Wopsle
+  - Mr. Wopsle
+  - Waldengarver
+  - Mr. Waldengarver
+- name: Dolge Orlick
+  gender: male
+  aliases:
+  - Orlick
+  - Dolge Orlick
+  - Old Orlick
+- name: Compeyson
+  gender: male
+  aliases:
+  - Compeyson
+- name: Bentley Drummle
+  gender: male
+  aliases:
+  - Drummle
+  - Bentley Drummle
+  - Mr. Drummle
+  - Spider
+- name: Startop
+  gender: male
+  aliases:
+  - Startop
+- name: Mr. Trabb
+  gender: male
+  aliases:
+  - Trabb
+  - Mr. Trabb
+- name: Molly
+  gender: female
+  aliases:
+  - Molly
+- name: Clara Barley
+  gender: female
+  aliases:
+  - Clara
+  - Clara Barley
+- name: Bill Barley
+  gender: male
+  aliases:
+  - Bill Barley
+  - Old Barley
+  - Mr. Barley
+- name: Mr. Hubble
+  gender: male
+  aliases:
+  - Mr. Hubble
+- name: Mrs. Hubble
+  gender: female
+  aliases:
+  - Mrs. Hubble
+- name: Arthur Havisham
+  gender: male
+  aliases:
+  - Arthur
+- name: Clarriker
+  gender: male
+  aliases:
+  - Clarriker
+- name: Mrs. Coiler
+  gender: female
+  aliases:
+  - Mrs. Coiler
+- name: Flopson
+  gender: female
+  aliases:
+  - Flopson
+- name: Mike
+  gender: male
+  aliases:
+  - Mike
+minor:
+- Raymond
+- Cousin Raymond
+- Mrs. Brandley
+- Mrs. Whimple
+- Avenger
+- Jane
+- Miss Jane
