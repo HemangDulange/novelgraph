@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novelgraph"
+version = "0.1.0"
+description = "Character relationship graphs from novels, chapter by chapter."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "spacy>=3.7,<3.9",
+  "networkx>=3.2",
+  "vaderSentiment>=3.3",
+  "pydantic>=2.5",
+  "typer>=0.12",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+coref = ["fastcoref>=2.1"]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.5"]
+
+[project.scripts]
+novelgraph = "novelgraph.cli:app"
+
+[tool.setuptools]
+package-dir = { "" = "pipeline" }
+
+[tool.setuptools.packages.find]
+where = ["pipeline"]
+include = ["novelgraph*"]
+
+[tool.setuptools.package-data]
+novelgraph = ["*.yaml", "overrides/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:novelgraph.*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["pipeline", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
