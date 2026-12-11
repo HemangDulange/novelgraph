@@ -1,0 +1,19 @@
+merge:
+  Miss Bennet: Jane               # "Miss Bennet" is the eldest daughter
+  Mrs. Collins: Charlotte         # Charlotte marries Mr. Collins
+  Caroline: Miss Bingley
+  Charles: Mr. Bingley
+  Louisa: Mrs. Hurst
+  Georgiana: Miss Darcy
+  Mrs. Wickham: Lydia
+separate: [Mary]                  # Mary Bennet, not Mary King
+canonical:
+  Jane: Jane Bennet
+  Lydia: Lydia Bennet
+  Kitty: Kitty Bennet
+  Mary: Mary Bennet
+  Mr. Darcy: Fitzwilliam Darcy
+  Mr. Bingley: Charles Bingley
+  Miss Bingley: Caroline Bingley
+  Mr. Collins: William Collins
+  Elizabeth: Elizabeth Bennet

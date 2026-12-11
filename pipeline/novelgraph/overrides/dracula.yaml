@@ -1,0 +1,17 @@
+# Hard cases the rules cannot resolve.
+add: [Count]                      # "the Count" — NER almost never tags it
+ignore: [Sereth, Murray]          # a river; Mina's maiden name alone is ambiguous
+merge:
+  Count: Dracula
+  Mrs. Harker: Mina               # Mina marries Jonathan; "Mrs. Harker" never means anyone else
+  Mina Murray: Mina
+  Mina Harker: Mina
+  Madam Mina: Mina
+  Lord Godalming: Arthur          # Arthur inherits the title mid-book
+  Godalming: Arthur
+separate: [Mrs. Westenra]         # Lucy's mother, not Lucy
+canonical:
+  Dracula: Count Dracula
+  Mina: Mina Harker
+  Jonathan: Jonathan Harker
+  Arthur: Arthur Holmwood

@@ -1,0 +1,12 @@
+merge:
+
+  Mr. James McCarthy: James McCarthy
+  Hugh Boone: Mr. Neville St. Clair   # the twist of "The Man with the Twisted Lip"
+  Boone: Mr. Neville St. Clair
+  Vincent Spaulding: John Clay
+  Spaulding: John Clay
+separate: [James McCarthy, Miss Turner]  # son vs murdered father; Alice Turner vs Alice Rucastle
+canonical:
+  McCarthy: Charles McCarthy
+  Watson: Dr. Watson
+  Mr. Neville St. Clair: Neville St. Clair

@@ -1,0 +1,21 @@
+add: [Startop, Camilla, Aged]
+ignore: [Jaggerth, Grove, George Barnwell, Richard, Tom, Jack, John, George]
+merge:
+  Handel: Pip                     # Herbert's nickname for Pip
+  Provis: Magwitch                # Magwitch's alias in London
+  Mr. Provis: Magwitch
+  Mr. Pocket: Mr. Matthew Pocket  # "Mr. Pocket" is always Herbert's father
+  Matthew: Mr. Matthew Pocket
+  Mr. Waldengarver: Mr. Wopsle    # Wopsle's stage name
+  Bentley: Mr. Drummle
+canonical:
+  Joe: Joe Gargery
+  Herbert: Herbert Pocket
+  Magwitch: Abel Magwitch
+  Mr. Matthew Pocket: Matthew Pocket
+  Mr. Drummle: Bentley Drummle
+  Aged: The Aged Parent
+gender:
+  Aged: male
+  Startop: male
+  Camilla: female

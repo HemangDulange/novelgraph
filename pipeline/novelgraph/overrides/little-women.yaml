@@ -1,0 +1,17 @@
+ignore: [Hagar, Zara, Don Pedro, Joanna, Pip, Mary, Laurence]  # play roles, a doll, a bird; bare "Laurence" is ambiguous
+merge:
+  Laurie: Theodore Laurence       # Laurie = Teddy = Theodore Laurence
+  Marmee: Mrs. March
+  Mrs. Carrol: Aunt Carrol
+  Mrs. Brooke: Meg                # Meg marries John Brooke
+  Fred: Fred
+separate: [Mr. Laurence]          # the grandfather
+canonical:
+  Jo: Jo March
+  Meg: Meg March
+  Amy: Amy March
+  Beth: Beth March
+  Laurie: Laurie
+  Fred: Fred Vaughn
+gender:
+  Fred: male
