@@ -1,0 +1,44 @@
+"""NovelGraph command-line interface."""
+
+from __future__ import annotations
+
+import typer
+
+from novelgraph import ingest as ingest_mod
+
+app = typer.Typer(help="NovelGraph: character relationship graphs from novels.", no_args_is_help=True)
+
+
+def _slugs(slug: str) -> list[str]:
+    configs = ingest_mod.load_configs()
+    if slug == "all":
+        return list(configs)
+    if slug not in configs:
+        raise typer.BadParameter(f"unknown book '{slug}'; known: {', '.join(configs)}")
+    return [slug]
+
+
+@app.command()
+def ingest(
+    slug: str = typer.Argument(..., help="Book slug from books.yaml, or 'all'"),
+    no_cache: bool = typer.Option(False, "--no-cache", help="Ignore cached ingest output"),
+) -> None:
+    """Strip Gutenberg boilerplate and split a book into chapters, paragraphs and sentences."""
+    for s in _slugs(slug):
+        book = ingest_mod.ingest(s, use_cache=not no_cache)
+        st = ingest_mod.stats(book)
+        out = ingest_mod.book_cache_path(s)
+        typer.echo(f"{s}: {st.chapters} chapters, {st.sentences} sentences -> {out}")
+
+
+@app.command()
+def stats(slug: str = typer.Argument(..., help="Book slug from books.yaml, or 'all'")) -> None:
+    """Print chapter, paragraph, sentence and word counts."""
+    typer.echo(f"{'book':<22}{'chapters':>9}{'paragraphs':>11}{'sentences':>10}{'words':>9}")
+    for s in _slugs(slug):
+        st = ingest_mod.stats(ingest_mod.ingest(s))
+        typer.echo(f"{s:<22}{st.chapters:>9}{st.paragraphs:>11}{st.sentences:>10}{st.words:>9}")
+
+
+if __name__ == "__main__":
+    app()

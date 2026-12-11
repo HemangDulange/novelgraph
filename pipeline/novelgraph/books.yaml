@@ -1,0 +1,45 @@
+# Per-book ingest rules.
+# heading: regex (MULTILINE) matching a chapter heading line in the body.
+# title_from: "heading" (title is in the heading line), "next_line" (title is
+#   the next non-empty line), or "none".
+# end: optional regex; text from the first match onward is dropped
+#   (publisher ads, printer's colophons).
+# drop_paragraphs: regexes; matching paragraphs are not part of the story.
+dracula:
+  title: Dracula
+  author: Bram Stoker
+  gutenberg_id: 345
+  heading: '^CHAPTER [IVXL]+\s*$'
+  title_from: next_line
+  end: '^\s*THE END\s*$'
+pride-and-prejudice:
+  title: Pride and Prejudice
+  author: Jane Austen
+  gutenberg_id: 1342
+  heading: '^\s*(?:CHAPTER|Chapter) [IVXLC]+\.?\]?\s*$'
+  title_from: none
+  end: '^\s*CHISWICK PRESS'
+sherlock-holmes:
+  title: The Adventures of Sherlock Holmes
+  author: Arthur Conan Doyle
+  gutenberg_id: 1661
+  heading: '^[IVX]+\. [A-Z’''\- ]+\s*$'
+  title_from: heading
+  drop_paragraphs:
+    - '^[IVX]+\.$'
+great-expectations:
+  title: Great Expectations
+  author: Charles Dickens
+  gutenberg_id: 1400
+  heading: '^Chapter [IVXL]+\.\s*$'
+  title_from: none
+  drop_paragraphs:
+    - '^THIS IS THE END OF THE \w+ STAGE'
+little-women:
+  title: Little Women
+  author: Louisa May Alcott
+  gutenberg_id: 514
+  heading: '^CHAPTER [A-Z\-]+\s*$'
+  title_from: next_line
+  drop_paragraphs:
+    - '^PART [12]$'
