@@ -102,3 +102,78 @@ def score(slug: str, detected: list[Character], gold: GoldBook) -> CharacterScor
         false_negatives=[g for g in gold_names if g not in claimed],
         duplicates=dups,
     )
+
+
+# --------------------------------------------------------------------------- dialogue
+class DialogueGoldItem(BaseModel):
+    chapter: int
+    paragraph: int
+    quote: str
+    speaker: str
+    addressee: str | None = None
+
+
+class DialogueGold(BaseModel):
+    book: str
+    unit: str = ""
+    note: str = ""
+    utterances: list[DialogueGoldItem]
+
+
+class DialogueScores(BaseModel):
+    book: str
+    n: int
+    attributed: int
+    correct: int
+    accuracy: float  # correct / n (unattributed counts as wrong)
+    precision: float  # correct / attributed
+    addressee_n: int
+    addressee_correct: int
+    addressee_accuracy: float
+    by_method: dict[str, tuple[int, int]]  # method -> (correct, total)
+    errors: list[str]
+
+
+def load_dialogue_gold(path) -> DialogueGold:
+    import yaml
+
+    return DialogueGold.model_validate(yaml.safe_load(open(path, encoding="utf-8")))
+
+
+def score_dialogue(utterances, gold: DialogueGold, characters) -> DialogueScores:
+    names = {c.id: c.name for c in characters}
+    by_pos = {(u.chapter, u.paragraph): u for u in utterances}
+    correct = attributed = a_n = a_ok = 0
+    by_method: dict[str, list[int]] = {}
+    errors = []
+    for g in gold.utterances:
+        u = by_pos.get((g.chapter, g.paragraph))
+        got = names.get(u.speaker) if u and u.speaker else None
+        method = (u.method if u else None) or "none"
+        ok = got == g.speaker
+        correct += ok
+        attributed += got is not None
+        stat = by_method.setdefault(method, [0, 0])
+        stat[0] += ok
+        stat[1] += 1
+        if not ok:
+            errors.append(
+                f"ch{g.chapter} ¶{g.paragraph} “{g.quote}…” — gold {g.speaker}, got {got or '—'} ({method})"
+            )
+        if g.addressee:
+            a_n += 1
+            a_ok += (names.get(u.addressee) if u and u.addressee else None) == g.addressee
+    n = len(gold.utterances)
+    return DialogueScores(
+        book=gold.book,
+        n=n,
+        attributed=attributed,
+        correct=correct,
+        accuracy=correct / n if n else 0.0,
+        precision=correct / attributed if attributed else 0.0,
+        addressee_n=a_n,
+        addressee_correct=a_ok,
+        addressee_accuracy=a_ok / a_n if a_n else 0.0,
+        by_method={k: (v[0], v[1]) for k, v in by_method.items()},
+        errors=errors,
+    )

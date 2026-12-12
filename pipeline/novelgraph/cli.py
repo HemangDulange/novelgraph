@@ -56,5 +56,35 @@ def characters(
             typer.echo(f"  {c.mentions:>5}  {c.name} ({c.gender})  {aliases}")
 
 
+@app.command()
+def interactions(
+    slug: str = typer.Argument(..., help="Book slug from books.yaml, or 'all'"),
+    backend: str = typer.Option(None, help="Coreference backend: fastcoref | heuristic (default: config)"),
+) -> None:
+    """Coreference, dialogue attribution and interactions; saves data/interim/<slug>.json.gz."""
+    import time
+    from collections import Counter
+
+    from novelgraph import interactions as inter
+    from novelgraph.cast import build_cast
+
+    for s in _slugs(slug):
+        t0 = time.perf_counter()
+        cast = build_cast(s)
+        bi = inter.build_interactions(
+            s,
+            cast,
+            {"coref.backend": backend} if backend else None,
+            progress=lambda msg: typer.echo("  " + msg),
+        )
+        path = inter.save(bi)
+        kinds = Counter(i.type for i in bi.interactions)
+        said = sum(1 for u in bi.utterances if u.speaker)
+        typer.echo(
+            f"{s}: coref={bi.coref_backend} mentions={len(bi.mentions)} utterances={len(bi.utterances)} "
+            f"(attributed {said}) interactions={dict(kinds)} in {time.perf_counter() - t0:.0f}s -> {path}"
+        )
+
+
 if __name__ == "__main__":
     app()

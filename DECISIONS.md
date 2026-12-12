@@ -38,3 +38,20 @@ One line per decision, with the reason. Newest at the bottom of each phase.
 - **Gold aliases must occur verbatim and be unique per book (`bench/verify_gold.py --fix`)** — "Alice" is both Alice Turner and Alice Rucastle in Sherlock, so it was removed from the gold alias list.
 - **Report both full-pipeline and rules-only scores** — overrides were tuned on the same gold, so rules-only (0.844) is the honest generalisation estimate; full pipeline is 0.943.
 - **Sherlock Holmes characters are resolved over the whole anthology, not per story** — keeps one cast/graph per book as the spec requires; name collisions across stories (two Alices, several Jameses) are the cost and are listed in the report.
+
+## Phase 3 — Coreference, interactions, dialogue
+
+- **fastcoref pinned to `transformers<4.46` and `datasets<3` in the `coref` extra** — fastcoref 2.1 crashes on transformers 5 (`all_tied_weights_keys`).
+- **fastcoref runs on paragraph-aligned chunks of ≤ 1,200 words** — ~1,190 words/s on 2 CPU cores, 1.7 GB peak; whole corpus in ~11 minutes. Cross-chunk links are lost, but named mentions re-anchor every chunk.
+- **Raw clusters are cached per chapter (`data/cache/coref/<slug>/<ch>.json`); mapping to characters is recomputed** — cast/alias changes don't require re-running the model.
+- **Each unnamed mention takes the nearest gender-compatible named mention of its cluster, not a cluster-wide vote** — fastcoref merged Mrs. Bennet ("his lady", "his wife") into Mrs. Long's cluster in P&P ch. 1.
+- **Names inside quotes only anchor a cluster when it has no named mention in narration, and then only for mentions inside quotes** — "for Mrs. Long has just been here" is said *by* Mrs. Bennet.
+- **Heuristic fallback = nearest preceding same-gender named character in the same paragraph** — used when `coref.backend: heuristic` or fastcoref cannot be imported/fails; tested separately; scores 0.836 vs 0.967 speaker accuracy on the P&P dev set.
+- **First-person narration ("I", "me", "my" outside quotes) resolves to the narrator** — fixed narrator for Great Expectations (Pip) and Sherlock (Watson); Dracula switches narrator by chapter title and in-text headers ("_Dr. Seward’s Diary._", "Letter, Mina Murray to …").
+- **Co-occurrence is counted per *episode*: a pair is recorded at most once per 3-sentence window span** — counting every window position would triple-count each exchange.
+- **Dialogue unit = utterance (all quotes in one paragraph)** — one dialogue turn; split quotes around "said she;" are one speaker.
+- **Speaker rules, in order: speech-verb tag → lead-in paragraph ending ":" → action beat → reply-to-vocative → pronoun-gender within the exchange → A-B-A-B turn-taking** — most to least reliable; each is unit-tested.
+- **"his wife" / "her father" resolve through the possessor's family surname (Mrs./Mr. + surname)** — the most common speech tags in Austen, and fastcoref resolves them wrongly.
+- **A tag subject named inside the quote or addressed by a vocative cannot be the speaker** — people rarely name themselves in the third person.
+- **Gold dialogue: 61 P&P ch. 1–3 utterances (dev) + 31 Little Women ch. 1 utterances labelled after the rules were frozen (held-out)** — the dev score is optimistic; the held-out score was 0.774 at first measurement, 0.871 after adding missing speech verbs (recorded in DIALOGUE.md).
+- **Interactions, utterances and resolved mentions are committed as gzip column-JSON in `data/interim/<slug>.json.gz` (~2 MB total)** — later phases and CI run without fastcoref/torch.

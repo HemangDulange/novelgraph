@@ -21,13 +21,13 @@
 - [x] Tests for each resolution rule
 
 ## Phase 3 — Coreference + interactions + dialogue
-- [ ] fastcoref per chapter, cached; clusters mapped to characters
-- [ ] Heuristic coref fallback behind a config flag
-- [ ] Coref on all books; `bench/RUNTIME.md`
-- [ ] Sliding-window co-occurrence with VADER sentiment
-- [ ] Dialogue attribution (speaker + addressee), `spoke_to` interactions
-- [ ] `data/gold/dialogue_pp.yaml` (60 quotes) → `bench/DIALOGUE.md`
-- [ ] Tests
+- [x] fastcoref per chapter, cached; clusters mapped to characters
+- [x] Heuristic coref fallback behind a config flag
+- [x] Coref on all books; `bench/RUNTIME.md` (757k words in 636 s model time)
+- [x] Sliding-window co-occurrence with VADER sentiment
+- [x] Dialogue attribution (speaker + addressee), `spoke_to` interactions
+- [x] `data/gold/dialogue_pp.yaml` (61 utterances) → `bench/DIALOGUE.md` (+ 31-utterance held-out set)
+- [x] Tests
 
 ## Phase 4 — Graphs + analytics + evaluation report
 - [ ] Per-chapter and cumulative networkx graphs
@@ -56,9 +56,12 @@
 - [ ] CI green, project complete
 
 ## Notes for next session
-- Phases 1–2 complete. Character F1 (full pipeline): Dracula 0.867, P&P 0.954, Sherlock 0.909,
-  Great Expectations 1.000, Little Women 0.985 — mean 0.943. Rules only: 0.844.
-- Known misses: low-frequency characters (< 6 mentions, e.g. Sister Agatha, Mrs. Younge) and
-  Sherlock names NER never tags (Breckinridge, Toller). Sherlock is resolved as one cast across
-  all 12 stories, so reused first names (James, John, Alice) are ambiguous.
-- `novelgraph characters <slug>` prints the cast; `make pipeline` runs ingest + characters + eval.
+- Phases 1–3 complete.
+- Character F1 0.943 (rules only 0.844). Dialogue speaker accuracy: P&P dev 0.967 (addressee
+  0.883), Little Women held-out 0.871 (first measured 0.774). Heuristic coref: 0.836 on dev.
+- `data/interim/<slug>.json.gz` holds resolved mentions, utterances and interactions for every
+  book (fastcoref). Phase 4 should build graphs from these, so it does not need fastcoref.
+  If the cast changes, re-run `novelgraph interactions all` (needs `pip install -e ".[coref]"`,
+  ~11 min on CPU first time, seconds with the coref cache).
+- Known issues: Sherlock co-occurrence is sparse because most "I" mentions were absorbed into
+  coref clusters; multi-party conversations (four March sisters) break turn-taking.

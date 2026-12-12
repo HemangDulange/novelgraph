@@ -34,6 +34,9 @@ pipeline:
 	$(PY) -m novelgraph.cli ingest all
 	$(PY) -m novelgraph.cli characters all --top 0
 	$(PY) bench/eval_characters.py
+	$(PY) -m novelgraph.cli interactions all
+	$(PY) bench/eval_dialogue.py
+	$(PY) bench/runtime.py
 
 web:
 	cd web && npm run build
