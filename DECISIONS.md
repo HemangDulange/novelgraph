@@ -55,3 +55,17 @@ One line per decision, with the reason. Newest at the bottom of each phase.
 - **A tag subject named inside the quote or addressed by a vocative cannot be the speaker** — people rarely name themselves in the third person.
 - **Gold dialogue: 61 P&P ch. 1–3 utterances (dev) + 31 Little Women ch. 1 utterances labelled after the rules were frozen (held-out)** — the dev score is optimistic; the held-out score was 0.774 at first measurement, 0.871 after adding missing speech verbs (recorded in DIALOGUE.md).
 - **Interactions, utterances and resolved mentions are committed as gzip column-JSON in `data/interim/<slug>.json.gz` (~2 MB total)** — later phases and CI run without fastcoref/torch.
+
+## Phase 4 — Graphs, analytics, export
+
+- **Edge weight = co-occurrence episodes + 2 × dialogue turns, undirected** — as specified; dialogue is direct evidence of a relationship, co-occurrence only of shared scenes.
+- **Eigenvector centrality via dense `numpy.linalg.eigh` on the weighted adjacency matrix** — graphs have ≤ 45 nodes; exact, deterministic, and avoids ARPACK warnings on tiny early-chapter graphs.
+- **Betweenness uses distance = 1 / weight** — strong ties should be short paths.
+- **Louvain with a fixed seed (42); community labels matched greedily to the previous chapter's by overlap** — Louvain's arbitrary labels would make colours flicker while scrubbing.
+- **Every chapter stores both a local graph and a cumulative graph** — the viewer toggles between them without recomputation; largest file (P&P) is ~2 MB, served gzipped by Pages.
+- **Screen time counts all resolved mentions (names, pronouns, narration)** — named mentions alone undercount narrators (Pip is mostly "I").
+- **Protagonist = highest eigenvector centrality in the final cumulative graph** — as specified; for Dracula this yields Van Helsing, explained in REPORT.md rather than overridden.
+- **Representative quotes: dialogue first, then the most emotionally charged co-occurrence sentences, one per chapter where possible, ≤ 25 words** — shows how a relationship develops, not three lines from one scene.
+- **`novelgraph interactions` keeps committed fastcoref results when fastcoref is not installed** — so `make pipeline` on a laptop without torch cannot silently downgrade the data to the heuristic backend (`--force` overrides).
+- **Interim gzip files are written with `mtime=0`** — byte-identical outputs keep git diffs clean.
+- **`bench/report.py` is exempt from E501** — it is mostly report prose.

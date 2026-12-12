@@ -37,6 +37,8 @@ pipeline:
 	$(PY) -m novelgraph.cli interactions all
 	$(PY) bench/eval_dialogue.py
 	$(PY) bench/runtime.py
+	$(PY) -m novelgraph.cli export all
+	$(PY) bench/report.py
 
 web:
 	cd web && npm run build

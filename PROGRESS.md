@@ -30,12 +30,12 @@
 - [x] Tests
 
 ## Phase 4 — Graphs + analytics + evaluation report
-- [ ] Per-chapter and cumulative networkx graphs
-- [ ] Centralities, Louvain communities, protagonist, risers/fallers, appearances, screen time
-- [ ] `data/out/<slug>.json`, `data/out/index.json`, `docs/SCHEMA.md`
-- [ ] `make pipeline` end to end
-- [ ] `bench/REPORT.md`
-- [ ] Schema + analytics tests
+- [x] Per-chapter and cumulative networkx graphs
+- [x] Centralities, Louvain communities, protagonist, risers/fallers, appearances, screen time
+- [x] `data/out/<slug>.json`, `data/out/index.json`, `docs/SCHEMA.md`
+- [x] `make pipeline` end to end (~1 min with the coref cache)
+- [x] `bench/REPORT.md`
+- [x] Schema + analytics tests
 
 ## Phase 5 — Web viewer
 - [ ] Vite + React + TS + D3 app, literary styling
@@ -56,12 +56,8 @@
 - [ ] CI green, project complete
 
 ## Notes for next session
-- Phases 1–3 complete.
-- Character F1 0.943 (rules only 0.844). Dialogue speaker accuracy: P&P dev 0.967 (addressee
-  0.883), Little Women held-out 0.871 (first measured 0.774). Heuristic coref: 0.836 on dev.
-- `data/interim/<slug>.json.gz` holds resolved mentions, utterances and interactions for every
-  book (fastcoref). Phase 4 should build graphs from these, so it does not need fastcoref.
-  If the cast changes, re-run `novelgraph interactions all` (needs `pip install -e ".[coref]"`,
-  ~11 min on CPU first time, seconds with the coref cache).
-- Known issues: Sherlock co-occurrence is sparse because most "I" mentions were absorbed into
-  coref clusters; multi-party conversations (four March sisters) break turn-taking.
+- Phases 1–4 complete. `data/out/*.json` + `index.json` are committed (schema v1, docs/SCHEMA.md).
+- Protagonists: Elizabeth Bennet, Pip, Jo March, Sherlock Holmes; Dracula → Van Helsing
+  (explained in bench/REPORT.md; Count Dracula ranks #8).
+- Character F1 0.943 (rules only 0.844); dialogue speaker accuracy 0.967 dev / 0.871 held-out.
+- Next: Phase 5 web viewer reads `data/out/*.json` (copied into `web/public/data` at build).

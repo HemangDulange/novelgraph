@@ -170,8 +170,9 @@ def save(bi: BookInteractions, path: Path | None = None) -> Path:
             "rows": [[getattr(x, f) for f in i_fields] for x in bi.interactions],
         },
     }
-    with gzip.open(path, "wt", encoding="utf-8", compresslevel=9) as fh:
-        json.dump(doc, fh, separators=(",", ":"), ensure_ascii=False)
+    raw = json.dumps(doc, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    with open(path, "wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb", compresslevel=9, mtime=0) as gz:
+        gz.write(raw)  # mtime=0: byte-identical output for identical data
     return path
 
 
