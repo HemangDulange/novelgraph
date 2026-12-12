@@ -30,7 +30,7 @@ LICENSE_MARKERS = [
 
 
 def test_all_books_configured():
-    assert set(ing.load_configs()) == set(SLUGS)
+    assert set(SLUGS) <= set(ing.load_configs())  # extra books may be added with `novelgraph add`
 
 
 @pytest.mark.parametrize("slug", SLUGS)

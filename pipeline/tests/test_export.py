@@ -24,7 +24,8 @@ def outputs():
 
 def test_index_valid_and_complete():
     idx = IndexOut.model_validate(json.loads((OUT_DIR / "index.json").read_text()))
-    assert [b.slug for b in idx.books] == SLUGS
+    # The five evaluated books come first; books added with `novelgraph add` may follow.
+    assert [b.slug for b in idx.books][: len(SLUGS)] == SLUGS
     for b in idx.books:
         assert (OUT_DIR / b.file).exists()
 

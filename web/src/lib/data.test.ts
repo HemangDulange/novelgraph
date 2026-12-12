@@ -52,7 +52,7 @@ describe("loading", () => {
 describe("real pipeline output", () => {
   it("parses every exported book listed in data/out/index.json", () => {
     const idx = parseIndex(JSON.parse(readFileSync(join(OUT, "index.json"), "utf-8")));
-    expect(idx.books.length).toBe(5);
+    expect(idx.books.length).toBeGreaterThanOrEqual(5); // more if books were added
     for (const entry of idx.books) {
       const book = parseBook(JSON.parse(readFileSync(join(OUT, entry.file), "utf-8")), entry.slug);
       expect(book.chapters.length).toBe(entry.chapters);
