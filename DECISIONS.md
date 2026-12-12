@@ -83,3 +83,15 @@ One line per decision, with the reason. Newest at the bottom of each phase.
 - **Visual identity: laid-paper ground, iron-gall ink, old-style serif with Gill Sans for controls, library cards as cloth-bound covers with blind-stamped frames** — the brief asked for a literary look; bookbinding gives it a specific vernacular rather than a generic cream-and-serif page. System font stacks only (no web-font requests).
 - **Gutenberg `_italic_` markers are stripped from snippets in the pipeline** — they showed up as raw underscores in quotes.
 - **Reduced motion respected (D3 transitions → 0 ms, CSS transitions off)**.
+
+## Phase 6 — Deploy, docs, polish
+
+- **Pages workflow uses `configure-pages` with `enablement: true`** — turns Pages on with the "GitHub Actions" source on first run, so no manual settings step is needed if the token allows it.
+- **The deploy builds only the web app from committed `data/out/*.json`** — no Python, spaCy or torch in the deploy job; fast and reproducible.
+- **`dist/404.html` is a copy of `index.html`** — deep links survive a hard refresh on Pages (routing is hash-based anyway).
+- **Screenshots use the system Chrome when Playwright's bundled browser is unavailable (`CHROME_PATH`)** — the browser download is blocked in this workspace; `scripts/capture.py` works either way.
+- **Scrubber GIF: 600 px, 5 fps, 48-colour palette, no dithering (~3.5 MB)** — the first encode was 9 MB; flat paper colours compress well without dither noise.
+- **`novelgraph add` auto-detects title, author and chapter-heading regex, choosing the pattern with the most body chapters after dropping table-of-contents runs** — recovers the right chapter count for all five bundled books and for Frankenstein (24); the generated `books.yaml` rule can be hand-tuned.
+- **Ingest now drops table-of-contents runs too (headings one newline apart)** — Frankenstein's indented contents list created 24 empty chapters; the five configured books are unaffected (tested).
+- **Evaluation scripts skip books without gold files** — books added with `novelgraph add` still run through the pipeline and viewer.
+- **pytest runs clean with `-W error`** — fixed an unclosed file in `load_dialogue_gold`.

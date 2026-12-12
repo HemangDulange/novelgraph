@@ -48,17 +48,35 @@
 - [x] Vitest tests (19: chapter state, encodings, URL state, data loading incl. real data/out files)
 
 ## Phase 6 — Pages deploy + README + polish
-- [ ] Pages deploy workflow
-- [ ] Playwright screenshots + scrubber GIF
-- [ ] README
-- [ ] `novelgraph add <gutenberg-id>`
-- [ ] `docs/RESUME.md`
-- [ ] CI green, project complete
+- [x] Pages deploy workflow (`.github/workflows/pages.yml`)
+- [x] Playwright screenshots + scrubber GIF (`scripts/capture.py`, `make screenshots`)
+- [x] README
+- [x] `novelgraph add <gutenberg-id>` (tested end to end on Frankenstein, #84)
+- [x] `docs/RESUME.md`
+- [x] CI green, project complete
 
-## Notes for next session
-- Phases 1–5 complete. `cd web && npm run dev` (or `make dev`) serves the viewer at
-  http://localhost:5173/novelgraph/. `make test` runs pytest + Vitest; `make lint` runs ruff + tsc.
-- `scripts/look.py` screenshots the built site with the system Chrome (`/usr/bin/google-chrome`),
-  because Playwright's browser download is blocked in this workspace; Phase 6 should reuse that
-  approach for docs/screenshots.
-- Next: Phase 6 — Pages deploy workflow, screenshots + GIF, README, `novelgraph add`, RESUME.md.
+## Status: complete ✅
+
+All six phases are done. Live demo: https://hemangdulange.github.io/novelgraph/
+
+- Character F1 0.943 (rules only 0.844), alias pair F1 0.985.
+- Dialogue speaker accuracy 0.967 (dev) / 0.871 (held-out), addressee 0.883.
+- Protagonists 4/4; Dracula → Van Helsing, explained in bench/REPORT.md.
+- 154 pytest + 19 Vitest tests; ruff + tsc clean; CI and Pages deploy on push to main.
+
+## Known issues
+- Sherlock Holmes is resolved as one cast across 12 stories, so reused first names collide.
+- Turn-taking assumes two speakers; untagged multi-party dialogue is misattributed.
+- VADER misreads period irony and politeness (edge colours are relative to each book's median).
+- Characters with < 6 mentions are dropped; books added via `novelgraph add` get no narrator
+  config or overrides unless added by hand.
+
+## Future ideas
+- Per-story casts for anthologies (Sherlock) with a cross-story "recurring characters" layer.
+- A small fine-tuned speaker-attribution model trained on the rule output plus gold corrections.
+- Replace VADER with a sentence-level sentiment model calibrated on 19th-century prose.
+- Directed dialogue edges (who addresses whom more) and a "conversation share" view.
+- Character arcs: plot centrality and sentiment per character as small multiples.
+- Automatic narrator detection for first-person books added via `novelgraph add`.
+- Compare two books side by side; search across the library.
+- Shrink per-book JSON (delta-encode cumulative graphs) for faster mobile loads.
