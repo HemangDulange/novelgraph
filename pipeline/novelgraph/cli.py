@@ -60,15 +60,24 @@ def characters(
 def interactions(
     slug: str = typer.Argument(..., help="Book slug from books.yaml, or 'all'"),
     backend: str = typer.Option(None, help="Coreference backend: fastcoref | heuristic (default: config)"),
+    force: bool = typer.Option(False, "--force", help="Overwrite fastcoref results with heuristic ones"),
 ) -> None:
     """Coreference, dialogue attribution and interactions; saves data/interim/<slug>.json.gz."""
     import time
     from collections import Counter
 
+    from novelgraph import config as config_mod
     from novelgraph import interactions as inter
     from novelgraph.cast import build_cast
+    from novelgraph.coref import fastcoref_available
 
+    wanted = backend or config_mod.load()["coref"]["backend"]
     for s in _slugs(slug):
+        path = inter.interim_path(s)
+        keep = wanted == "fastcoref" and not force and path.exists() and not fastcoref_available()
+        if keep and inter.load(s).coref_backend == "fastcoref":
+            typer.echo(f"{s}: fastcoref not installed; keeping committed fastcoref results in {path}")
+            continue
         t0 = time.perf_counter()
         cast = build_cast(s)
         bi = inter.build_interactions(
@@ -84,6 +93,42 @@ def interactions(
             f"{s}: coref={bi.coref_backend} mentions={len(bi.mentions)} utterances={len(bi.utterances)} "
             f"(attributed {said}) interactions={dict(kinds)} in {time.perf_counter() - t0:.0f}s -> {path}"
         )
+
+
+@app.command()
+def export(slug: str = typer.Argument("all", help="Book slug from books.yaml, or 'all'")) -> None:
+    """Build graphs + analytics from data/interim and write data/out/<slug>.json and index.json."""
+    from novelgraph import export as ex
+
+    slugs = _slugs(slug)
+    books = []
+    for s in slugs:
+        out = ex.export_book(s)
+        names = {c.id: c.name for c in out.characters}
+        final = out.chapters[-1].cumulative
+        typer.echo(
+            f"{s}: {len(out.characters)} characters, {len(final.edges)} edges, "
+            f"protagonist {names.get(out.protagonist, out.protagonist)}"
+        )
+        books.append(out)
+    if slug == "all":
+        ex.write_index(books)
+    else:
+        import json
+
+        from novelgraph.paths import OUT_DIR
+        from novelgraph.schema import BookOut, IndexOut
+
+        idx_path = OUT_DIR / "index.json"
+        existing = (
+            IndexOut.model_validate_json(idx_path.read_text()) if idx_path.exists() else IndexOut(books=[])
+        )
+        others = [
+            BookOut.model_validate(json.loads((OUT_DIR / e.file).read_text()))
+            for e in existing.books
+            if e.slug not in slugs and (OUT_DIR / e.file).exists()
+        ]
+        ex.write_index(others + books)
 
 
 if __name__ == "__main__":
