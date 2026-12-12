@@ -1,0 +1,309 @@
+book: pride-and-prejudice
+unit: utterance (all quotes in one paragraph = one dialogue turn)
+note: Hand-labelled from chapters 1-3. 'quote' is the opening words of the paragraph's first quote; the test suite checks it against the text.
+utterances:
+- chapter: 1
+  paragraph: 2
+  quote: My dear Mr. Bennet,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 4
+  quote: But it is,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 6
+  quote: Do not you want to know who
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 7
+  quote: _You_ want to tell me, and I
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 9
+  quote: Why, my dear, you must know, Mrs.
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 10
+  quote: What is his name?
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 11
+  quote: Bingley.
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 12
+  quote: Is he married or single?
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 13
+  quote: Oh, single, my dear, to be sure!
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 14
+  quote: How so? how can it affect them?
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 15
+  quote: My dear Mr. Bennet,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 16
+  quote: Is that his design in settling here?
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 17
+  quote: Design? Nonsense, how can you talk so!
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 18
+  quote: I see no occasion for that. You
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 19
+  quote: My dear, you flatter me. I certainly
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 20
+  quote: In such cases, a woman has not
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 21
+  quote: But, my dear, you must indeed go
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 22
+  quote: It is more than I engage for,
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 23
+  quote: But consider your daughters. Only think what
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 24
+  quote: You are over scrupulous, surely. I dare
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 25
+  quote: I desire you will do no such
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 26
+  quote: They have none of them much to
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 27
+  quote: Mr. Bennet, how can you abuse your
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 28
+  quote: You mistake me, my dear. I have
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 29
+  quote: Ah, you do not know what I
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 30
+  quote: But I hope you will get over
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 1
+  paragraph: 31
+  quote: It will be no use to us,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 1
+  paragraph: 32
+  quote: Depend upon it, my dear, that when
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 1
+  quote: I hope Mr. Bingley will like it,
+  speaker: Mr. Bennet
+  addressee: Elizabeth Bennet
+- chapter: 2
+  paragraph: 2
+  quote: We are not in a way to
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 2
+  paragraph: 3
+  quote: But you forget, mamma,
+  speaker: Elizabeth Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 4
+  quote: I do not believe Mrs. Long will
+  speaker: Mrs. Bennet
+  addressee: Elizabeth Bennet
+- chapter: 2
+  paragraph: 5
+  quote: No more have I,
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 7
+  quote: Don’t keep coughing so, Kitty, for heaven’s
+  speaker: Mrs. Bennet
+  addressee: Kitty Bennet
+- chapter: 2
+  paragraph: 8
+  quote: Kitty has no discretion in her coughs,
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 9
+  quote: I do not cough for my own
+  speaker: Kitty Bennet
+  addressee: Elizabeth Bennet
+- chapter: 2
+  paragraph: 10
+  quote: To-morrow fortnight.
+  speaker: Elizabeth Bennet
+  addressee: Kitty Bennet
+- chapter: 2
+  paragraph: 11
+  quote: Ay, so it is,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 2
+  paragraph: 12
+  quote: Then, my dear, you may have the
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 13
+  quote: Impossible, Mr. Bennet, impossible, when I am
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 2
+  paragraph: 14
+  quote: I honour your circumspection. A fortnight’s acquaintance
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 15
+  quote: Nonsense, nonsense!
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 2
+  paragraph: 16
+  quote: What can be the meaning of that
+  speaker: Mr. Bennet
+  addressee: Mary Bennet
+- chapter: 2
+  paragraph: 18
+  quote: While Mary is adjusting her ideas,
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 19
+  quote: I am sick of Mr. Bingley,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 2
+  paragraph: 20
+  quote: I am sorry to hear _that_; but
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 2
+  paragraph: 22
+  quote: How good it was in you, my
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 2
+  paragraph: 23
+  quote: Now, Kitty, you may cough as much
+  speaker: Mr. Bennet
+  addressee: Kitty Bennet
+- chapter: 2
+  paragraph: 24
+  quote: What an excellent father you have, girls,
+  speaker: Mrs. Bennet
+  addressee: null
+- chapter: 2
+  paragraph: 25
+  quote: Oh,
+  speaker: Lydia Bennet
+  addressee: Mrs. Bennet
+- chapter: 3
+  paragraph: 1
+  quote: If I can but see one of
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 3
+  paragraph: 8
+  quote: Come, Darcy,
+  speaker: Charles Bingley
+  addressee: Fitzwilliam Darcy
+- chapter: 3
+  paragraph: 9
+  quote: I certainly shall not. You know how
+  speaker: Fitzwilliam Darcy
+  addressee: Charles Bingley
+- chapter: 3
+  paragraph: 10
+  quote: I would not be so fastidious as
+  speaker: Charles Bingley
+  addressee: Fitzwilliam Darcy
+- chapter: 3
+  paragraph: 11
+  quote: _You_ are dancing with the only handsome
+  speaker: Fitzwilliam Darcy
+  addressee: Charles Bingley
+- chapter: 3
+  paragraph: 12
+  quote: Oh, she is the most beautiful creature
+  speaker: Charles Bingley
+  addressee: Fitzwilliam Darcy
+- chapter: 3
+  paragraph: 13
+  quote: Which do you mean?
+  speaker: Fitzwilliam Darcy
+  addressee: Charles Bingley
+- chapter: 3
+  paragraph: 16
+  quote: Oh, my dear Mr. Bennet,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 3
+  paragraph: 17
+  quote: If he had had any compassion for
+  speaker: Mr. Bennet
+  addressee: Mrs. Bennet
+- chapter: 3
+  paragraph: 18
+  quote: Oh, my dear,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet
+- chapter: 3
+  paragraph: 20
+  quote: But I can assure you,
+  speaker: Mrs. Bennet
+  addressee: Mr. Bennet

@@ -1,0 +1,159 @@
+book: little-women
+unit: utterance (all quotes in one paragraph = one dialogue turn)
+note: 'Held-out check: labelled after the attribution rules were frozen on dialogue_pp.yaml; speakers only.'
+utterances:
+- chapter: 1
+  paragraph: 0
+  quote: Christmas won’t be Christmas without any presents,
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 1
+  quote: It’s so dreadful to be poor!
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 2
+  quote: I don’t think it’s fair for some
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 3
+  quote: We’ve got Father and Mother, and each
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 4
+  quote: We haven’t got Father, and shall not
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 5
+  quote: You know the reason Mother proposed not
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 6
+  quote: But I don’t think the little we
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 7
+  quote: I planned to spend mine in new
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 8
+  quote: I shall get a nice box of
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 9
+  quote: Mother didn’t say anything about our money,
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 10
+  quote: I know I do—teaching those tiresome children
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 11
+  quote: You don’t have half such a hard
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 12
+  quote: It’s naughty to fret, but I do
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 13
+  quote: I don’t believe any of you suffer
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 14
+  quote: If you mean libel, I’d say so,
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 15
+  quote: I know what I mean, and you
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 16
+  quote: Don’t peck at one another, children. Don’t
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 17
+  quote: You said the other day you thought
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 18
+  quote: So I did, Beth. Well, I think
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 19
+  quote: Jo does use such slang words!
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 21
+  quote: Don’t, Jo. It’s so boyish!
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 22
+  quote: That’s why I do it.
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 23
+  quote: I detest rude, unladylike girls!
+  speaker: Amy March
+  addressee: null
+- chapter: 1
+  paragraph: 24
+  quote: I hate affected, niminy-piminy chits!
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 25
+  quote: Birds in their little nests agree,
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 26
+  quote: Really, girls, you are both to be
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 27
+  quote: I’m not! And if turning up my
+  speaker: Jo March
+  addressee: null
+- chapter: 1
+  paragraph: 29
+  quote: Poor Jo! It’s too bad, but it
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 30
+  quote: As for you, Amy,
+  speaker: Meg March
+  addressee: null
+- chapter: 1
+  paragraph: 31
+  quote: If Jo is a tomboy and Amy
+  speaker: Beth March
+  addressee: null
+- chapter: 1
+  paragraph: 32
+  quote: You’re a dear, and nothing else,
+  speaker: Meg March
+  addressee: null
