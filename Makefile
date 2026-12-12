@@ -3,7 +3,7 @@ PIP ?= $(PY) -m pip
 BOOKS := dracula pride-and-prejudice sherlock-holmes great-expectations little-women
 HAS_WEB := $(wildcard web/package.json)
 
-.PHONY: install test lint pipeline web dev format
+.PHONY: install test lint pipeline web dev format screenshots
 
 install:
 	$(PIP) install -e ".[dev]"
@@ -45,3 +45,6 @@ web:
 
 dev:
 	cd web && npm run dev
+
+screenshots: web
+	$(PY) scripts/capture.py
