@@ -6,7 +6,7 @@ characters:
   use_overrides: true    # apply overrides/<slug>.yaml
 coref:
   backend: fastcoref     # fastcoref | heuristic
-  chunk_paragraphs: 40   # paragraphs per fastcoref chunk
+  chunk_words: 1200      # max words per paragraph-aligned fastcoref chunk
   device: cpu
 interactions:
   window: 3              # sentences in the co-occurrence window

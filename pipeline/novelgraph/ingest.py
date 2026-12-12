@@ -32,6 +32,8 @@ class BookConfig:
     title_from: str = "none"
     end: str | None = None
     drop_paragraphs: tuple[str, ...] = ()
+    narrator: str | None = None  # surface form of a fixed first-person narrator
+    narrator_headers: tuple[str, ...] = ()  # regexes with a (?P<name>...) group
 
 
 def load_configs(path: Path = BOOKS_YAML) -> dict[str, BookConfig]:
@@ -40,6 +42,7 @@ def load_configs(path: Path = BOOKS_YAML) -> dict[str, BookConfig]:
     for slug, cfg in raw.items():
         cfg = dict(cfg)
         cfg["drop_paragraphs"] = tuple(cfg.get("drop_paragraphs") or ())
+        cfg["narrator_headers"] = tuple(cfg.get("narrator_headers") or ())
         out[slug] = BookConfig(slug=slug, **cfg)
     return out
 

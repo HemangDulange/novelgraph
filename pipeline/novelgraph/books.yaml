@@ -12,6 +12,11 @@ dracula:
   heading: '^CHAPTER [IVXL]+\s*$'
   title_from: next_line
   end: '^\s*THE END\s*$'
+  # First-person narrator per section, from the chapter title and in-text headers
+  # ("_Dr. Seward’s Diary._", "_Letter, Mina Murray to Lucy Westenra._").
+  narrator_headers:
+    - '^_?(?:Dr\.\s+)?(?P<name>[A-Z][\w.]*(?:\s+[A-Z][\w]*)*)[’'']s\s+(?:Phonograph\s+)?(?:Journal|Diary)'
+    - '^_?Letters?(?:\s+\([^)]*\))?,?\s+(?:from\s+)?(?P<name>[A-Z][\w.]*(?:\s+[A-Z][\w]*)*?)\s+to\s'
 pride-and-prejudice:
   title: Pride and Prejudice
   author: Jane Austen
@@ -25,6 +30,7 @@ sherlock-holmes:
   gutenberg_id: 1661
   heading: '^[IVX]+\. [A-Z’''\- ]+\s*$'
   title_from: heading
+  narrator: Watson
   drop_paragraphs:
     - '^[IVX]+\.$'
 great-expectations:
@@ -33,6 +39,7 @@ great-expectations:
   gutenberg_id: 1400
   heading: '^Chapter [IVXL]+\.\s*$'
   title_from: none
+  narrator: Pip
   drop_paragraphs:
     - '^THIS IS THE END OF THE \w+ STAGE'
 little-women:
