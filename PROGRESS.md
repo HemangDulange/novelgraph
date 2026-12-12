@@ -38,14 +38,14 @@
 - [x] Schema + analytics tests
 
 ## Phase 5 — Web viewer
-- [ ] Vite + React + TS + D3 app, literary styling
-- [ ] Library screen
-- [ ] Force graph with animated transitions
-- [ ] Chapter scrubber + play + cumulative toggle
-- [ ] Character panel, search, edge tooltips
-- [ ] Insights strip
-- [ ] Responsive; base path `/novelgraph/`
-- [ ] Vitest tests
+- [x] Vite + React + TS + D3 app, literary styling
+- [x] Library screen
+- [x] Force graph with animated transitions
+- [x] Chapter scrubber + play + cumulative toggle
+- [x] Character panel, search, edge tooltips
+- [x] Insights strip
+- [x] Responsive; base path `/novelgraph/`
+- [x] Vitest tests (19: chapter state, encodings, URL state, data loading incl. real data/out files)
 
 ## Phase 6 — Pages deploy + README + polish
 - [ ] Pages deploy workflow
@@ -56,8 +56,9 @@
 - [ ] CI green, project complete
 
 ## Notes for next session
-- Phases 1–4 complete. `data/out/*.json` + `index.json` are committed (schema v1, docs/SCHEMA.md).
-- Protagonists: Elizabeth Bennet, Pip, Jo March, Sherlock Holmes; Dracula → Van Helsing
-  (explained in bench/REPORT.md; Count Dracula ranks #8).
-- Character F1 0.943 (rules only 0.844); dialogue speaker accuracy 0.967 dev / 0.871 held-out.
-- Next: Phase 5 web viewer reads `data/out/*.json` (copied into `web/public/data` at build).
+- Phases 1–5 complete. `cd web && npm run dev` (or `make dev`) serves the viewer at
+  http://localhost:5173/novelgraph/. `make test` runs pytest + Vitest; `make lint` runs ruff + tsc.
+- `scripts/look.py` screenshots the built site with the system Chrome (`/usr/bin/google-chrome`),
+  because Playwright's browser download is blocked in this workspace; Phase 6 should reuse that
+  approach for docs/screenshots.
+- Next: Phase 6 — Pages deploy workflow, screenshots + GIF, README, `novelgraph add`, RESUME.md.

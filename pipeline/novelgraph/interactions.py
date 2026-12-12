@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 from collections import defaultdict
 from collections.abc import Sequence
 from functools import lru_cache
@@ -46,6 +47,8 @@ def sentiment(text: str) -> float:
 
 
 def snippet(text: str, words: int = SNIPPET_WORDS) -> str:
+    """First ``words`` words, whitespace-normalised, Gutenberg _italic_ markers removed."""
+    text = re.sub(r"_([^_]+)_", r"\1", text).replace("_", "")
     toks = " ".join(text.split()).split(" ")
     return " ".join(toks[:words]) + (" …" if len(toks) > words else "")
 

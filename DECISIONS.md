@@ -69,3 +69,17 @@ One line per decision, with the reason. Newest at the bottom of each phase.
 - **`novelgraph interactions` keeps committed fastcoref results when fastcoref is not installed** — so `make pipeline` on a laptop without torch cannot silently downgrade the data to the heuristic backend (`--force` overrides).
 - **Interim gzip files are written with `mtime=0`** — byte-identical outputs keep git diffs clean.
 - **`bench/report.py` is exempt from E501** — it is mostly report prose.
+
+## Phase 5 — Web viewer
+
+- **TypeScript pinned to 5.9; `npm run lint` = `tsc --noEmit` (no ESLint)** — TypeScript 7 had just shipped and typescript-eslint did not support it; strict type-checking catches what matters here.
+- **Data is copied from `data/out` into `web/public/data` by a `prebuild`/`predev` script and gitignored there** — one source of truth; `vite build` stays a pure static site.
+- **Hash routing (`#/book/<slug>?ch=12&mode=local&c=<id>`)** — works on GitHub Pages without 404 tricks, and every view is shareable.
+- **One persistent D3 force simulation; node positions carried across chapters by id; new nodes spawn next to an existing neighbour** — the network grows smoothly instead of re-exploding on every chapter.
+- **Draw each character's 5 strongest ties plus edges ≥ 6 % of the heaviest; all edges stay in the panel and tooltips** — P&P's cumulative graph has ~300 edges and was an unreadable hairball.
+- **Edge colour is relative to the book's median sentiment (±0.3), tooltips show the absolute VADER score** — VADER reads polite period prose as mildly positive, so absolute colouring painted almost every tie green.
+- **Auto-fit the view once the layout settles, unless the reader has zoomed or dragged** — dense chapters otherwise overflow the frame.
+- **Quotes in the character panel and tooltips are limited to chapters up to the current one** — no spoilers while scrubbing.
+- **Visual identity: laid-paper ground, iron-gall ink, old-style serif with Gill Sans for controls, library cards as cloth-bound covers with blind-stamped frames** — the brief asked for a literary look; bookbinding gives it a specific vernacular rather than a generic cream-and-serif page. System font stacks only (no web-font requests).
+- **Gutenberg `_italic_` markers are stripped from snippets in the pipeline** — they showed up as raw underscores in quotes.
+- **Reduced motion respected (D3 transitions → 0 ms, CSS transitions off)**.

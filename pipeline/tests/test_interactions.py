@@ -61,6 +61,7 @@ def test_sentiment_and_snippet():
     assert sentiment("I hate this horrible day") < -0.5
     assert snippet(" ".join(["w"] * 30)).endswith("…")
     assert len(snippet(" ".join(["w"] * 30)).split()) == 26
+    assert snippet("you do not know _all_. I _will_") == "you do not know all. I will"
 
 
 def test_save_load_round_trip(tmp_path):
