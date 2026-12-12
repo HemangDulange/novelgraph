@@ -135,6 +135,13 @@ def test_split_chapters_title_modes():
     assert text[chs[0].start : chs[0].end].strip() == "Hello there."
 
 
+def test_table_of_contents_headings_are_skipped():
+    cfg = ing.BookConfig(slug="t", title="T", author="A", gutenberg_id=1, heading=r"^ ?Chapter \d+$")
+    text = "Contents\n\n Chapter 1\n Chapter 2\n\n\nChapter 1\n\nOne.\n\nChapter 2\n\nTwo."
+    chs = ing.split_chapters(text, cfg)
+    assert [text[c.start : c.end].strip() for c in chs] == ["One.", "Two."]
+
+
 def test_end_marker_only_after_last_heading():
     cfg = ing.BookConfig(
         slug="t", title="T", author="A", gutenberg_id=1, heading=r"^CHAPTER [IVX]+$", end=r"^PRINTER"

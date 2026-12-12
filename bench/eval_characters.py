@@ -10,7 +10,7 @@ from statistics import mean
 
 from novelgraph.cast import build_cast
 from novelgraph.evaluate import CharacterScores, score
-from novelgraph.gold import load_gold
+from novelgraph.gold import gold_path, load_gold
 from novelgraph.ingest import load_configs
 from novelgraph.paths import BENCH_DIR
 
@@ -18,6 +18,8 @@ from novelgraph.paths import BENCH_DIR
 def evaluate_all(use_overrides: bool = True) -> list[CharacterScores]:
     out = []
     for slug in load_configs():
+        if not gold_path(slug).exists():
+            continue  # books added with `novelgraph add` have no gold set
         cast = build_cast(slug, {"characters.use_overrides": use_overrides})
         out.append(score(slug, cast.characters, load_gold(slug)))
     return out

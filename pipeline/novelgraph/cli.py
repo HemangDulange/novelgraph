@@ -131,5 +131,24 @@ def export(slug: str = typer.Argument("all", help="Book slug from books.yaml, or
         ex.write_index(others + books)
 
 
+@app.command()
+def add(
+    gutenberg_id: int = typer.Argument(..., help="Project Gutenberg ebook number, e.g. 84 for Frankenstein"),
+    slug: str = typer.Option(None, help="Short name for the book (default: from its title)"),
+    run: bool = typer.Option(True, "--run/--no-run", help="Run the pipeline for the book after adding it"),
+) -> None:
+    """Download any Gutenberg book, detect its chapters, register it and run the pipeline."""
+    from novelgraph import add as add_mod
+
+    d = add_mod.add_book(gutenberg_id, slug)
+    typer.echo(f"added {d.slug}: “{d.title}” by {d.author}, {d.chapters} chapters (heading {d.heading!r})")
+    typer.echo("  check pipeline/novelgraph/books.yaml if the chapter count looks wrong")
+    if run:
+        ingest(d.slug, no_cache=True)
+        characters(d.slug, top=15)
+        interactions(d.slug, backend=None, force=False)
+        export("all")
+
+
 if __name__ == "__main__":
     app()

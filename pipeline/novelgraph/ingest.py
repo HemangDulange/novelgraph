@@ -138,6 +138,15 @@ class RawChapter:
 def split_chapters(text: str, cfg: BookConfig) -> list[RawChapter]:
     body_start, body_end = gutenberg_body(text)
     heads = list(re.compile(cfg.heading, re.M).finditer(text, body_start, body_end))
+    # Drop table-of-contents runs: headings a single newline away from a neighbouring heading.
+    heads = [
+        m
+        for i, m in enumerate(heads)
+        if not (
+            (i + 1 < len(heads) and heads[i + 1].start() - m.end() < 3)
+            or (i > 0 and m.start() - heads[i - 1].end() < 3)
+        )
+    ]
     if cfg.end and heads:
         # The end marker is searched for only after the last heading, so a
         # colophon also printed in the front matter cannot truncate the book.

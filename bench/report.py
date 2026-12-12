@@ -58,7 +58,7 @@ def runtime_rows() -> list[str]:
 
 def main() -> None:
     logging.disable(logging.WARNING)
-    slugs = list(load_configs())
+    slugs = [s for s in load_configs() if s in EXPECTED]  # the five evaluated books
     chars_full = {s.slug: s for s in eval_characters.evaluate_all(True)}
     chars_rules = {s.slug: s for s in eval_characters.evaluate_all(False)}
     dialogue = eval_dialogue.evaluate()

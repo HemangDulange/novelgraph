@@ -135,9 +135,11 @@ class DialogueScores(BaseModel):
 
 
 def load_dialogue_gold(path) -> DialogueGold:
+    from pathlib import Path
+
     import yaml
 
-    return DialogueGold.model_validate(yaml.safe_load(open(path, encoding="utf-8")))
+    return DialogueGold.model_validate(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
 
 
 def score_dialogue(utterances, gold: DialogueGold, characters) -> DialogueScores:
